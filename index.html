@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idiom of the Day — Miss Telmard</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;min-height:100%;font-family:"Trebuchet MS",Arial,sans-serif;color:#152650}
+body{background:linear-gradient(135deg,#6859ff,#a768ff 48%,#ff82b8);padding:22px}
+.app{width:min(1160px,96vw);margin:auto;background:#fffdf9;border:6px solid #13244a;border-radius:34px;box-shadow:14px 15px 0 rgba(19,36,74,.25);overflow:hidden}
+.top{background:#0b214c;color:white;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.top .counter,.top .brand{font-weight:1000} .top .counter{font-size:20px;background:#fff;color:#10224b;padding:8px 15px;border-radius:999px}
+.top .brand{font-size:clamp(27px,4vw,48px);letter-spacing:.02em} .top .brand span{color:#ffd13d}
+.main{padding:26px;text-align:center}
+.kicker{display:inline-block;background:#7d56d9;color:white;padding:8px 20px;border-radius:999px;font-weight:900;font-size:17px}
+h1{font-size:clamp(36px,6vw,68px);margin:13px 0 18px;line-height:.95;letter-spacing:-.03em}
+.image{max-width:900px;margin:0 auto 22px;border:5px solid #152650;border-radius:25px;overflow:hidden;box-shadow:8px 8px 0 #6fdccc;background:#eef8ff}
+.image img{display:block;width:100%;height:auto}
+.question{font-size:24px;font-weight:900;margin:18px 0 12px}
+.choices{max-width:900px;margin:auto;display:grid;gap:12px}
+.choice{background:white;border:3px solid #cbd4e9;border-radius:17px;padding:15px 18px;text-align:left;font-size:20px;font-weight:800;display:flex;gap:15px;align-items:center}
+.letter{flex:0 0 38px;height:38px;border-radius:50%;background:#123a7c;color:white;display:grid;place-items:center;font-weight:1000}
+.choice.correct{background:#d8f7df;border-color:#37a44c} .choice.correct .letter{background:#2f963f}
+.controls{margin-top:22px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+button{border:4px solid #13244a;border-radius:17px;padding:13px 21px;font:inherit;font-size:17px;font-weight:1000;cursor:pointer;box-shadow:5px 5px 0 #13244a}
+#reveal{background:#6d3cc6;color:#fff} #new{background:#35a444;color:#fff} #reset{background:#72e1d0;color:#13244a}
+.reveal{display:none;margin-top:25px;border-top:4px dashed #d6d9e2;padding-top:24px}
+.reveal h2{color:#268238;font-size:clamp(30px,5vw,55px);margin:5px 0 17px}
+.info{max-width:900px;margin:14px auto;text-align:left;border-radius:16px;padding:15px 18px;font-size:19px;font-weight:800}
+.en{background:#edf8ef} .fr{background:#edf4ff} .warn{background:#fff5df;color:#c53523} .example{background:#f5efff}
+.meta{margin:18px 0 0;color:#6d6880;font-weight:800} .signature{margin-top:10px;font-weight:1000}
+@media(max-width:600px){body{padding:8px}.main{padding:16px}.top{padding:12px}.choice{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div id="counter" class="counter">1 / 16</div><div class="brand"><span>✦</span> IDIOM OF THE DAY <span>✦</span></div><div style="font-weight:900">Miss Telmard</div></div>
+  <main class="main">
+    <div class="kicker">What does this idiom mean?</div>
+    <h1 id="idiom"></h1>
+    <div class="image"><img id="literalImg" alt="Literal cartoon illustration"></div>
+    <div class="question">Choose the best meaning:</div>
+    <div id="choices" class="choices"></div>
+    <div class="controls">
+      <button id="reveal">👀 REVEAL THE MEANING</button>
+      <button id="new">🎲 NEW IDIOM</button>
+      <button id="reset">↻ RESET ALL</button>
+    </div>
+    <section id="revealBox" class="reveal">
+      <h2 id="revealTitle"></h2>
+      <div class="image"><img id="meaningImg" alt="Cartoon illustration of the real meaning"></div>
+      <div id="meaning" class="info en"></div>
+      <div id="fr" class="info fr"></div>
+      <div class="info warn">⚠️ Don’t translate idioms word for word!</div>
+      <div id="example" class="info example"></div>
+    </section>
+    <div id="meta" class="meta"></div>
+    <div class="signature">Miss Telmard ✦</div>
+  </main>
+</div>
+<script>
+const idioms=[{"slug": "break-the-ice", "idiom": "Break the ice", "choices": ["To make ice colder", "To start a friendly conversation and make people feel more comfortable", "To break something made of ice"], "answer": 1, "meaning": "To start a conversation or activity in a friendly way when people feel shy or do not know each other well.", "fr": "Briser la glace / détendre l’atmosphère.", "example": "He told a funny joke to break the ice at the meeting."}, {"slug": "spill-the-beans", "idiom": "Spill the beans", "choices": ["To cook beans in a special way", "To reveal a secret", "To drop or lose something"], "answer": 1, "meaning": "To reveal a secret, sometimes accidentally.", "fr": "Vendre la mèche / révéler un secret.", "example": "Don’t spill the beans about the surprise party!"}, {"slug": "piece-of-cake", "idiom": "Piece of cake", "choices": ["A part of a cake", "Something very easy to do", "A recipe for baking a cake"], "answer": 1, "meaning": "Something very easy to do.", "fr": "Un jeu d’enfant / c’est du gâteau.", "example": "For Emma, solving this puzzle was a piece of cake."}, {"slug": "cost-an-arm-and-a-leg", "idiom": "Cost an arm and a leg", "choices": ["To be very cheap", "To cost a lot of money", "To be free"], "answer": 1, "meaning": "To be very expensive.", "fr": "Coûter les yeux de la tête.", "example": "That designer bag costs an arm and a leg!"}, {"slug": "let-the-cat-out-of-the-bag", "idiom": "Let the cat out of the bag", "choices": ["To take a cat to the vet", "To reveal a secret by mistake", "To give someone a bag"], "answer": 1, "meaning": "To reveal a secret by mistake.", "fr": "Vendre la mèche / révéler un secret sans le vouloir.", "example": "I accidentally let the cat out of the bag about the surprise party."}, {"slug": "break-a-leg", "idiom": "Break a leg", "choices": ["To injure your leg", "To wish someone good luck", "To break the leg of a chair"], "answer": 1, "meaning": "To wish someone good luck, especially before a performance.", "fr": "Bonne chance ! (souvent avant un spectacle)", "example": "You have your big dance show tonight? Break a leg!"}, {"slug": "hit-the-nail-on-the-head", "idiom": "Hit the nail on the head", "choices": ["To hammer a nail very hard", "To say something exactly right", "To find a nail in your head"], "answer": 1, "meaning": "To say something that is exactly right or very accurate.", "fr": "Mettre dans le mille / viser juste.", "example": "You explained the problem perfectly — you hit the nail on the head."}, {"slug": "when-pigs-fly", "idiom": "When pigs fly", "choices": ["A time in the future", "Something that will never happen", "When pigs can really fly"], "answer": 1, "meaning": "Something that will never happen.", "fr": "Quand les poules auront des dents.", "example": "He’ll clean his room when pigs fly!"}, {"slug": "get-cold-feet", "idiom": "Get cold feet", "choices": ["To put your feet in cold water", "To suddenly feel nervous or doubtful about doing something important", "To get very cold feet"], "answer": 1, "meaning": "To suddenly feel nervous or doubtful and hesitate before doing something important.", "fr": "Se dégonfler au dernier moment / avoir un doute soudain.", "example": "She was ready to go on stage, but suddenly she got cold feet."}, {"slug": "on-cloud-nine", "idiom": "On cloud nine", "choices": ["To be on the ninth cloud", "To be extremely happy", "To look at clouds in the sky"], "answer": 1, "meaning": "To be extremely happy.", "fr": "Être aux anges / être sur un petit nuage.", "example": "She just found out she got the job — she’s on cloud nine!"}, {"slug": "bite-the-bullet", "idiom": "Bite the bullet", "choices": ["To bite a bullet", "To face a difficult or unpleasant situation with courage", "To shoot someone"], "answer": 1, "meaning": "To face a difficult or unpleasant situation with courage and determination.", "fr": "Prendre son courage à deux mains.", "example": "I didn’t want to call the dentist, but I bit the bullet and made an appointment."}, {"slug": "couch-potato", "idiom": "Couch potato", "choices": ["A type of potato used on a couch", "A person who spends a lot of time sitting or lying on the couch, usually watching TV", "A very comfortable couch"], "answer": 1, "meaning": "A person who spends a lot of time sitting or lying on the couch, usually watching TV and not being very active.", "fr": "Une personne très sédentaire qui passe beaucoup de temps devant la télévision.", "example": "It’s Saturday night and Tom’s being a total couch potato."}, {"slug": "kill-two-birds-with-one-stone", "idiom": "Kill two birds with one stone", "choices": ["To hurt two birds with a stone", "To achieve two things with one action", "To collect two stones to throw at birds"], "answer": 1, "meaning": "To achieve two things with one action.", "fr": "Faire d’une pierre deux coups.", "example": "By walking to school, I exercise and save money — I kill two birds with one stone."}, {"slug": "icing-on-the-cake", "idiom": "Icing on the cake", "choices": ["To put ice on a cake", "An extra good thing that makes something already good even better", "To bake a cake perfectly"], "answer": 1, "meaning": "An extra good thing that makes something already good even better.", "fr": "La cerise sur le gâteau.", "example": "The trip was amazing, and the beautiful hotel was the icing on the cake."}, {"slug": "a-storm-in-a-teacup", "idiom": "A storm in a teacup", "choices": ["A big storm inside a teacup", "A lot of fuss about a small or unimportant problem", "A storm that happens while having tea"], "answer": 1, "meaning": "A situation that seems much worse or more important than it really is.", "fr": "Une tempête dans un verre d’eau.", "example": "They argued for ages about a tiny mistake — it was just a storm in a teacup."}, {"slug": "cry-over-spilt-milk", "idiom": "Cry over spilt milk", "choices": ["To cry because milk is spilled", "To be upset about something that has already happened and cannot be changed", "To share milk with someone who is sad"], "answer": 1, "meaning": "To be upset about something that has already happened and cannot be changed.", "fr": "Se lamenter sur quelque chose qu’on ne peut plus changer.", "example": "You can’t change what happened. Don’t cry over spilt milk — move on."}];
+const KEY="miss-telmard-idioms-final-16";
+let current=null;
+const $=id=>document.getElementById(id);
+function getUsed(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+function saveUsed(v){localStorage.setItem(KEY,JSON.stringify(v))}
+function draw(){
+ let used=getUsed();
+ if(used.length>=idioms.length){used=[];saveUsed(used);alert("All 16 idioms completed — the bank will restart.");}
+ const available=idioms.map((_,i)=>i).filter(i=>!used.includes(i));
+ const idx=available[Math.floor(Math.random()*available.length)];
+ used.push(idx);saveUsed(used);current=idioms[idx];
+ $("counter").textContent=used.length+" / "+idioms.length;
+ $("idiom").textContent=current.idiom.toUpperCase();
+ $("literalImg").src="images/"+current.slug+"-literal.jpg";
+ $("meaningImg").src="images/"+current.slug+"-meaning.jpg";
+ $("revealTitle").textContent=current.idiom.toUpperCase();
+ $("revealBox").style.display="none";
+ $("choices").innerHTML="";
+ current.choices.forEach((c,i)=>{
+   const d=document.createElement("div");d.className="choice";
+   d.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+c+'</span>';
+   $("choices").appendChild(d);
+ });
+ $("meta").textContent="No repeats until all 16 idioms have been used.";
+}
+function reveal(){
+ [...document.querySelectorAll(".choice")].forEach((e,i)=>{if(i===current.answer)e.classList.add("correct")});
+ $("meaning").textContent="⭐ Meaning in English: "+current.meaning;
+ $("fr").textContent="🇫🇷 Traduction française : "+current.fr;
+ $("example").textContent="💬 Example: "+current.example;
+ $("revealBox").style.display="block";
+ $("revealBox").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("reveal").addEventListener("click",reveal);
+$("new").addEventListener("click",draw);
+$("reset").addEventListener("click",()=>{if(confirm("Reset the 16 idioms?")){localStorage.removeItem(KEY);draw()}});
+draw();
+</script>
+</body></html>
